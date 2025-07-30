@@ -1,20 +1,19 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Mars Weather</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+<ion-content>
+  <ion-card *ngFor="let sol of marsWeather">
+    <ion-card-header>
+      <ion-card-title>Sol {{ sol }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Temp: {{ sol.AT.av }} °C</p>
+      <p>Wind: {{ sol.HWS.av }} m/s</p>
+      <p>Pressure: {{ sol.PRE.av }}</p>
+      <p>Season: {{ sol.Season }}</p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
