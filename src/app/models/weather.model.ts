@@ -3,10 +3,25 @@ export interface marsWeatherData {
   [key: string]: any; 
 }
 export interface solData {
-  AT: { av: number; mn: number; mx: number };
-  PRE: { av: number };
-  HWS: { av: number };
-  Season: string;
-  sol_keys: []
+    sol_keys: [],
+    sol: [],
+    temperature: { avg: number; min: number; max: number };
+    atmosphTemp: { avg: number };
+    highWindSpeed: { avg: number };
+    first_UTC: string;
+    season: string;
+  windDir: {
+    most_common: {
+      compass_point: string;
+      compass_degrees: number;
+      compass_right: number;
+      compass_up: number;
+      ct: number;
+    }
+//   sol_keys: []
+
+} 
+
+
 
 }
