@@ -1,19 +1,75 @@
-<ion-header>
+<!-- <ion-header>
   <ion-toolbar>
     <ion-title>Mars Weather</ion-title>
   </ion-toolbar>
-</ion-header>
+</ion-header> -->
 
 <ion-content>
-  <ion-card *ngFor="let sol of marsWeather">
+  <!-- <ion-card *ngFor="let sol of marsWeather">
     <ion-card-header>
       <ion-card-title>Sol {{ sol }}</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <p>Temp: {{ sol.AT.av }} °C</p>
-      <p>Wind: {{ sol.HWS.av }} m/s</p>
-      <p>Pressure: {{ sol.PRE.av }}</p>
-      <p>Season: {{ sol.Season }}</p>
+      <p>Temperature: {{ marsWeather[sol].temperature }} °C</p>
+      <p>Wind Speed: {{ marsWeather[sol].windSpeed }} m/s</p>
+      <p>Atmospheric Pressure: {{ marsWeather[sol].pressure }} Pa</p>
+      <p>Weather Condition: {{ marsWeather[sol].condition }}</p>
+      <p>Last Updated: {{ marsWeather[sol].lastUpdated | date:'short' }}</p>
+    </ion-card-content>
+  </ion-card> -->
+
+<!-- latest weather data -->
+ <div class="latest-weather">
+  <ion-card >
+    <ion-card-header class="latest-weather-header">
+      <ion-card-title> Sol 677</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="center-card-content">
+
+      <div class="temperature-details">
+      <p>High: -20 °C</p>
+      <p>Low: -80 °C</p>
+      <p>Season: winter</p>
+      </div>
+<!-- 
+      <div class="wind-details">
+      <h3>Wind Speed:</h3>
+      <p>Average: 5 m/s</p>
+      <p>Direction: NW</p>
+      </div> -->
+
+  <ion-item>
+
+   <div class="toggle">
+    <span>°C</span>
+    <!-- <ion-toggle color="secondary" slot="end" [(ngModel)]="isCelsius" (ionChange)="convertTemperature()"></ion-toggle> -->
+    <ion-toggle color="secondary" slot="end"></ion-toggle>
+    <span class="toggle-align" >°F</span>
+    </div>
+
+  </ion-item>
+
+
+
     </ion-card-content>
   </ion-card>
+</div>
+
+  <h2>Previous 7 days</h2>
+  <div>
+    
+
+
+
+
+  </div>
+
+
+
+
+
+
+
+
 </ion-content>
+
