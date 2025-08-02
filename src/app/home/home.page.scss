@@ -25,3 +25,38 @@
 #container a {
   text-decoration: none;
 }
+
+.latest-weather {
+  margin-top: 20px;
+}
+.latest-weather-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggle{
+  display: flex;
+  align-items: center;
+  padding-left: 254px;
+}
+
+.toggle-align {
+  margin-left: 10px;
+}
+
+.temerature-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.center-card-content{
+  text-align: center;
+}
+
+.wind-details{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: right;
+}

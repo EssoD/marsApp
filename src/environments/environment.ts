@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-   apiKEY: 'hxg0oJBRsrtPYMAi7UpO1lBmwzFZEa6Bgf6BRsTP'
+   apiKEY: 'ldsxpLABiT7CbNxT0Sp8uu7Bqdk7kAQyiKYyFnfL'
 
 };
 

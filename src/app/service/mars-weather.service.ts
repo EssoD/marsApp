@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { marsWeatherData, solData } from '../models/weather.model';
 import { environment } from 'src/environments/environment';
@@ -9,28 +9,28 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root',
 })
 export class MarsWeatherService {
-  constructor(private http: HttpClient,
-  ) {}
   private apiKEY = environment.apiKEY;
-  private apiURL =
-    'https://api.nasa.gov/insight_weather/?api_key=DEMO_KEY&feedtype=json&ver=1.0';
- 
+  private apiURL = 'https://api.nasa.gov/insight_weather/?api_key=DEMO_KEY&feedtype=json&ver=1.0';
 
-  // getMarsWeather(): Observable<any> {
+  private readonly  cachKey = 'marsWeatherData';
+  private readonly  cachExpiredKey = 'marsWeatherKeyExpired';
+  private readonly duration = 1000 * 60 * 20; //20min
 
-  //       return this.http.get<any>(`${this.apiURL}?api_key=${this.apiKEY}`).pipe(
-  //     map(data => {
-  //     return console.log(data);
+  constructor(private http: HttpClient) {}
 
-  //     }),
-  //     catchError(error => {
-  //       console.error('Error fetching Mars weather data:', error);
-  //       return throwError(()=> new Error('Failed to fetch Mars weather data.'));
-  //     })
-  //   );
-  // }
+  getCachedData(): Observable<solData[]>{
+    const cached = localStorage.getItem(this.cachKey);
+    const expired = localStorage.getItem(this.cachExpiredKey);
 
-  getMarsWeather(): Observable<solData[]> {
+    if(cached && expired && Date.now() < parseInt(expired)){
+      return JSON.parse(cached);
+    }
+    return this.getMarsWeatherFromAPI();
+  }
+
+
+
+  getMarsWeatherFromAPI(): Observable<solData[]> {
     return this.http
       .get<marsWeatherData>(`${this.apiURL}?api_key=${this.apiKEY}`)
       .pipe(
@@ -62,7 +62,8 @@ export class MarsWeatherService {
             };
             weatherData.push(solData);
           }
-           localStorage.setItem('marsWeather', JSON.stringify(weatherData));
+           localStorage.setItem(this.cachKey, JSON.stringify(weatherData));
+           localStorage.setItem(this.cachExpiredKey, (Date.now() + this.duration).toString());
             return weatherData;
         }
           ),
@@ -74,4 +75,6 @@ export class MarsWeatherService {
         })
       );
   }
+
+ 
 }
