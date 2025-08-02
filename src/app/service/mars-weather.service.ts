@@ -62,8 +62,10 @@ export class MarsWeatherService {
             };
             weatherData.push(solData);
           }
-          return weatherData;
-        }),
+           localStorage.setItem('marsWeather', JSON.stringify(weatherData));
+            return weatherData;
+        }
+          ),
         catchError((error) => {
           console.error('Error fetching Mars weather data:', error);
           return throwError(
