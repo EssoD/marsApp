@@ -23,7 +23,7 @@ export class MarsWeatherService {
     const expired = localStorage.getItem(this.cachExpiredKey);
 
     if(cached && expired && Date.now() < parseInt(expired)){
-      return JSON.parse(cached);
+      return of(JSON.parse(cached));
     }
     return this.getMarsWeatherFromAPI();
   }
@@ -57,7 +57,7 @@ export class MarsWeatherService {
                   ct: data[sol].WD.most_common.ct,
                 },
               },
-              season: data[sol].season,
+              season: data[sol].season, 
               sol_keys: data[sol].sol_keys,
             };
             weatherData.push(solData);

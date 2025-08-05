@@ -19,14 +19,14 @@ export class HomePage {
   constructor(private weatherService: MarsWeatherService) {}
 
    ngOnInit() {
-    // this.loadMarsWeather();
+    this.loadMarsWeather();
   
   }
     
   loadMarsWeather() {
       this.weatherService.getCachedData().subscribe({
       next: data => {
-        console.log('mars weather data', data);
+      this.marsWeather = data;
       },
       error: err => {
         console.error('error', err);
