@@ -5,18 +5,6 @@
 </ion-header> -->
 
 <ion-content>
-  <!-- <ion-card *ngFor="let sol of marsWeather">
-    <ion-card-header>
-      <ion-card-title>Sol {{ sol }}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <p>Temperature: {{ marsWeather[sol].temperature }} °C</p>
-      <p>Wind Speed: {{ marsWeather[sol].windSpeed }} m/s</p>
-      <p>Atmospheric Pressure: {{ marsWeather[sol].pressure }} Pa</p>
-      <p>Weather Condition: {{ marsWeather[sol].condition }}</p>
-      <p>Last Updated: {{ marsWeather[sol].lastUpdated | date:'short' }}</p>
-    </ion-card-content>
-  </ion-card> -->
 
 <!-- latest weather data -->
  <div class="latest-weather">
@@ -56,13 +44,19 @@
 </div>
 
   <h2>Previous 7 days</h2>
-  <div>
     
 
-
-
-
-  </div>
+  <ion-card *ngFor="let sol of marsWeather; let i = index" class="weather-card">
+    <ion-card-header>
+      <ion-card-title>Sol {{ sol.sol }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Average temperature: {{ sol.temperature.avg }} °C</p>
+      <p> Average Wind Speed: {{ sol.highWindSpeed.avg }} m/s</p>
+      <p> Average Atmospheric Pressure: {{ sol.atmosphTemp.avg }} Pa</p>
+      <p>Wind Direction: {{ sol.windDir.most_common.compass_point }}</p>
+    </ion-card-content>
+  </ion-card>
 
 
 
