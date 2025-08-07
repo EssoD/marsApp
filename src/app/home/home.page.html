@@ -1,37 +1,18 @@
-<!-- <ion-header>
-  <ion-toolbar>
-    <ion-title>Mars Weather</ion-title>
-  </ion-toolbar>
-</ion-header> -->
 
 <ion-content>
 
-<!-- latest weather data -->
- <div class="latest-weather">
-  <ion-card >
-    <ion-card-header class="latest-weather-header">
-      <ion-card-title> Sol 677</ion-card-title>
-    </ion-card-header>
-    <ion-card-content class="center-card-content">
-
-      <div class="temperature-details">
-      <p>High: -20 °C</p>
-      <p>Low: -80 °C</p>
-      <p>Season: winter</p>
-      </div>
-<!-- 
-      <div class="wind-details">
-      <h3>Wind Speed:</h3>
-      <p>Average: 5 m/s</p>
-      <p>Direction: NW</p>
-      </div> -->
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Mars Weather</ion-title>
+    </ion-toolbar>
+  </ion-header>
 
   <ion-item>
 
    <div class="toggle">
     <span>°C</span>
     <!-- <ion-toggle color="secondary" slot="end" [(ngModel)]="isCelsius" (ionChange)="convertTemperature()"></ion-toggle> -->
-    <ion-toggle color="secondary" slot="end"></ion-toggle>
+    <ion-toggle [(ngModel)]="useFahrenheit" (ngModelChange)="toggleSwitch()" color="secondary" slot="end"></ion-toggle>
     <span class="toggle-align" >°F</span>
     </div>
 
@@ -39,29 +20,23 @@
 
 
 
-    </ion-card-content>
-  </ion-card>
-</div>
 
-  <h2>Previous 7 days</h2>
+
+
+
     
 
-  <ion-card *ngFor="let sol of marsWeather; let i = index" class="weather-card">
+  <ion-card *ngFor="let sol of marsWeather; let i = index">
     <ion-card-header>
-      <ion-card-title>Sol {{ sol.sol }}</ion-card-title>
+      <ion-card-title>Sol {{ sol.sol }} </ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <p>Average temperature: {{ sol.temperature.avg }} °C</p>
+      <p>Average temperature: {{ getTempConversion(sol.temperature.avg)}}°{{ useFahrenheit ? 'F' : 'C' }}</p>
       <p> Average Wind Speed: {{ sol.highWindSpeed.avg }} m/s</p>
       <p> Average Atmospheric Pressure: {{ sol.atmosphTemp.avg }} Pa</p>
       <p>Wind Direction: {{ sol.windDir.most_common.compass_point }}</p>
     </ion-card-content>
   </ion-card>
-
-
-
-
-
 
 
 
