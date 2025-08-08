@@ -18,7 +18,6 @@ export interface solData {
       compass_up: number;
       ct: number;
     }
-//   sol_keys: []
 
 } 
 
